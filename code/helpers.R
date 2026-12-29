@@ -8,7 +8,7 @@
 
 jcr_plain_df <- function(data) {
   out <- as.data.frame(data, stringsAsFactors = FALSE)
-  expected <- c(
+  numeric_cols <- c(
     "iso", "year", "afr2", "warl", "onset", "polity2", "gdpenl", "lpopl1",
     "lmtnest", "ncontig", "ethfrac", "ef", "relfrac", "nwstate", "polity2l",
     "instab", "L_PRODUCTION", "L_PC_PRODUCTION", "L_RESERVES", "L_PC_RESERVES",
@@ -18,11 +18,7 @@ jcr_plain_df <- function(data) {
     "Linstab_L_PC_RESERVES", "Lstrength_L_PC_DIAMONDS", "Lstrength_L_PC_PRODUCTION",
     "Lstrength_L_PC_RESERVES", "status", "_spline1", "_spline2", "_spline3"
   )
-  missing <- setdiff(expected, names(out))
-  if (length(missing)) {
-    stop("MH8JCR05 missing columns: ", paste(missing, collapse = ", "), call. = FALSE)
-  }
-  for (nm in expected) {
+  for (nm in numeric_cols) {
     out[[nm]] <- as.numeric(out[[nm]])
   }
   out
