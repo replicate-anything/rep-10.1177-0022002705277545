@@ -1,0 +1,162 @@
+paper:
+  doi: https://doi.org/10.1177/0022002705277545
+  article_url: https://journals.sagepub.com/doi/10.1177/0022002705277545
+  title: "Natural Resources, Conflict, and Conflict Resolution"
+  journal: Journal of Conflict Resolution
+  year: 2005
+  author: "Humphreys, Macartan"
+  source_repository:
+    - https://doi.org/10.1177/0022002705277545
+  study_folder: rep-10.1177-0022002705277545
+  abstract: >
+    Country-year analysis of natural resources and civil war onset and
+    duration. R translation of the author's Stata replication materials
+    for Tables 1-5.
+  dependencies:
+    - haven
+    - nnet
+    - knitr
+
+helpers:
+  - code/helpers.R
+
+maintainer:
+  name: Macartan Humphreys
+  email: macartan.humphreys@wzb.eu
+
+collections:
+  - M
+
+repo: replicate-anything/rep-10.1177-0022002705277545
+
+languages:
+  - r
+
+sidebar:
+  - Tables
+  - Steps
+
+steps:
+  - id: analysis_data
+    type: transform
+    label: Analysis dataset
+    description: Read MH8JCR05.dta and recode pooled conflict termination
+    inputs:
+      - data/MH8JCR05.dta
+    outputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/analysis_data.R
+    dependencies:
+      - haven
+
+  - id: tab_1
+    type: table
+    family: Tables
+    label: Table 1
+    description: Differential effects of oil, diamonds, and agriculture in Africa
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_1.R
+    format: format_tab_1
+    outputs:
+      - outputs/tab_1.html
+    dependencies:
+      - knitr
+
+  - id: tab_1_format
+    type: format
+    parent: tab_1
+    code: code/tab_1.R
+
+  - id: tab_2
+    type: table
+    family: Tables
+    label: Table 2
+    description: Differential effects of oil, diamonds, and agriculture, global sample
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_2.R
+    format: format_tab_2
+    outputs:
+      - outputs/tab_2.html
+    dependencies:
+      - knitr
+
+  - id: tab_2_format
+    type: format
+    parent: tab_2
+    code: code/tab_2.R
+
+  - id: tab_3
+    type: table
+    family: Tables
+    label: Table 3
+    description: Resource effects interacted with three measures of state strength
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_3.R
+    format: format_tab_3
+    outputs:
+      - outputs/tab_3.html
+    dependencies:
+      - knitr
+
+  - id: tab_3_format
+    type: format
+    parent: tab_3
+    code: code/tab_3.R
+
+  - id: tab_4
+    type: table
+    family: Tables
+    label: Table 4
+    description: Conflict duration with victory and negotiation channels
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_4.R
+    format: format_tab_4
+    outputs:
+      - outputs/tab_4.html
+    dependencies:
+      - nnet
+      - knitr
+
+  - id: tab_4_format
+    type: format
+    parent: tab_4
+    code: code/tab_4.R
+
+  - id: tab_5
+    type: table
+    family: Tables
+    label: Table 5
+    description: Descriptions and summary statistics for key variables
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.rds
+    engine: r
+    code: code/tab_5.R
+    format: format_tab_5
+    outputs:
+      - outputs/tab_5.html
+    dependencies:
+      - knitr
+
+  - id: tab_5_format
+    type: format
+    parent: tab_5
+    code: code/tab_5.R
