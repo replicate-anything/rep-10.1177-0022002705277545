@@ -18,7 +18,8 @@ paper:
     - knitr
 
 helpers:
-  - code/helpers.R
+  - code/helper_relogit.R
+  - code/helper_format.R
 
 maintainer:
   name: Macartan Humphreys
@@ -40,7 +41,7 @@ steps:
   - id: analysis_data
     type: transform
     label: Analysis dataset
-    description: Read MH8JCR05.dta and recode pooled conflict termination
+    description: Read MH8JCR05.dta, recode pooled conflict termination, and construct Anocracy
     inputs:
       - data/MH8JCR05.dta
     outputs:

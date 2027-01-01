@@ -4,7 +4,8 @@
 # lmtnest, ncontig, instab, polity2l, ethfrac, relfrac.
 # Study repo: https://github.com/replicate-anything/rep-10.1177-0022002705277545
 
-source("code/helpers.R")
+source("code/helper_relogit.R")
+source("code/helper_format.R")
 
 make_tab_2 <- function(data) {
   list(

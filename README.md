@@ -50,7 +50,7 @@ Table 4 pooled models call `relogit status ...` even though `status` takes value
 
 Table 3 equation IX (diamonds × Weberian bureaucracy) is computationally unstable in the original log; the paper reports the point estimates with missing z-statistics. The R translation hits the same singularity and displays those two cells as missing rather than exploded coefficients.
 
-Table 5 is computed from the posted analysis file. Several published summary cells, including the GDP maximum, do not match this extract exactly.
+Table 5 is computed from the analysis file after `analysis_data` constructs Anocracy from Polity (`polity2` in [-5, 5]). The posted `.dta` has no Anocracy column. Summaries use pairwise nonmissing observations, as in Stata `summarize`. Explained and unexplained deviations are recorded in `notes/mismatches.md`.
 
 ## Data notes
 

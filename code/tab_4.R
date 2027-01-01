@@ -5,8 +5,39 @@
 # Controls: year, lpopl1, polity2, afr2, ef, _spline1, _spline2, _spline3.
 # Study repo: https://github.com/replicate-anything/rep-10.1177-0022002705277545
 
-source("code/helpers.R")
+source("code/helper_relogit.R")
+source("code/helper_format.R")
 library(nnet)
+
+# Multinomial logit, baseline = 0. Coefficients from nnet; SEs from the analytic
+# Hessian (Stata mlogit default). Used only by Table 4.
+jcr_mlogit <- function(formula, data) {
+  mf <- stats::model.frame(formula, data = data, na.action = stats::na.omit)
+  y <- stats::model.response(mf)
+  X <- stats::model.matrix(formula, data = mf)
+  n <- nrow(X)
+  mf$status <- factor(y, levels = c(0, 1, 2))
+  fit <- nnet::multinom(formula, data = mf, trace = FALSE, maxit = 500, reltol = 1e-14)
+  B <- rbind(0, stats::coef(fit))
+  eta <- X %*% t(B)
+  eta <- eta - apply(eta, 1, max)
+  P <- exp(eta)
+  P <- P / rowSums(P)
+  i11 <- crossprod(X, X * (P[, 2] * (1 - P[, 2])))
+  i22 <- crossprod(X, X * (P[, 3] * (1 - P[, 3])))
+  i12 <- crossprod(X, X * (-P[, 2] * P[, 3]))
+  info <- rbind(cbind(i11, i12), cbind(t(i12), i22))
+  vcov <- solve(info)
+  coefs <- stats::coef(fit)
+  se <- matrix(sqrt(diag(vcov)), nrow = 2, byrow = TRUE, dimnames = dimnames(coefs))
+  list(
+    coefficients = coefs,
+    se = se,
+    vcov = vcov,
+    nobs = n,
+    formula = formula
+  )
+}
 
 make_tab_4 <- function(data) {
   list(

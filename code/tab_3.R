@@ -5,7 +5,8 @@
 # Weberian models use contemporaneous instab in the Fearon-Laitin controls.
 # Study repo: https://github.com/replicate-anything/rep-10.1177-0022002705277545
 
-source("code/helpers.R")
+source("code/helper_relogit.R")
+source("code/helper_format.R")
 
 make_tab_3 <- function(data) {
   # Table 3 equation IX is computationally singular in the original deposit.
@@ -90,9 +91,45 @@ format_tab_3 <- function(object) {
     )
   }
   names(show) <- c("", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")
-  jcr_html_table(
-    show,
-    "Table 3. The Political Economy of Extraction: Global Sample (Dependent Variable: FL Measure of War Onset)",
-    "Columns I–III: oil production per capita; IV–VI: oil reserves per capita; VII–IX: diamonds per capita. Within each block: instability, strong state, Weberian bureaucracy. Rare-events logit. Equation IX encountered computational problems in the original deposit (paper note a). Absolute value of z-statistics in parentheses."
+  resource_measure <- c(
+    "Oil Production (Per Capita)",
+    "Oil Reserves (Per Capita)",
+    "Diamonds Production (Per Capita)"
   )
+  strength_measure <- rep(c("Instability", "Strong", "Weberian"), 3)
+  header_cell <- function(label, span = 1L) {
+    sprintf(
+      "<th colspan=\"%s\" style=\"text-align:center;\">%s</th>",
+      span,
+      label
+    )
+  }
+  body_row <- function(vals) {
+    paste0(
+      "<tr>",
+      paste0("<td style=\"text-align:left;\">", vals, "</td>", collapse = ""),
+      "</tr>"
+    )
+  }
+  html <- paste0(
+    "<table>",
+    "<caption>Table 3. The Political Economy of Extraction: Global Sample (Dependent Variable: FL Measure of War Onset)</caption>",
+    "<thead>",
+    "<tr><th></th>",
+    paste0("<th style=\"text-align:center;\">", c("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"), "</th>", collapse = ""),
+    "</tr>",
+    "<tr>",
+    header_cell("Measure of Natural Resources"),
+    paste0(vapply(resource_measure, header_cell, character(1), span = 3L), collapse = ""),
+    "</tr>",
+    "<tr>",
+    header_cell("Measure of Strength/Weakness"),
+    paste0(vapply(strength_measure, header_cell, character(1)), collapse = ""),
+    "</tr>",
+    "</thead><tbody>",
+    paste0(vapply(seq_len(nrow(show)), function(i) body_row(unlist(show[i, ], use.names = FALSE)), character(1)), collapse = ""),
+    "</tbody></table>",
+    "<p><em>All reported variables enter with a one-period lag. Rare-events logit. Controls are the Fearon-Laitin covariates. “Strong” is (1 − Instability) × (1 − Anocracy). Equation IX encountered computational problems in the original deposit (paper note a). Absolute value of z-statistics in parentheses.</em></p>"
+  )
+  html
 }
